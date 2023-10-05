@@ -45,9 +45,7 @@ xsd:string rdf:type rdfs:Datatype ;
 ###  http://purl.obolibrary.org/obo/BFO_0000050
 <http://purl.obolibrary.org/obo/BFO_0000050> rdf:type owl:ObjectProperty ;
                                              rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002131> ;
-                                             rdfs:comment """
-a core relation that holds between a part and its whole
-"""@en ;
+                                             rdfs:comment "a core relation that holds between a part and its whole"@en ;
                                              rdfs:label "part of"@en .
 
 
@@ -283,9 +281,7 @@ there is a measurement process p that has specified output m, a measurement datu
 ###  http://purl.obolibrary.org/obo/RO_0002131
 <http://purl.obolibrary.org/obo/RO_0002131> rdf:type owl:ObjectProperty ;
                                             rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002323> ;
-                                            rdfs:comment """
-x overlaps y if and only if there exists some z such that x has part z and z part of y
-"""@en ;
+                                            rdfs:comment "x overlaps y if and only if there exists some z such that x has part z and z part of y"@en ;
                                             rdfs:label "overlaps"@en .
 
 
@@ -360,7 +356,7 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000001>
                                                              ] ;
-                                             rdfs:comment "A thing that exists or has existed or will exist."@en ;
+                                             rdfs:comment "per discussion with Barry Smith"@en ;
                                              rdfs:label "entity"@en .
 
 
@@ -372,7 +368,9 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000003>
                                                              ] ;
-                                             rdfs:comment "An entity that exists in full at any time in which it exists at all, persists through time while maintaining its identity and has no temporal parts."@en ;
+                                             rdfs:comment """
+An entity that exists in full at any time in which it exists at all, persists through time while maintaining its identity and has no temporal parts.
+"""@en ;
                                              rdfs:label "continuant"@en .
 
 
@@ -389,7 +387,9 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000002>
                                                              ] ;
-                                             rdfs:comment "An entity that has temporal parts and that happens, unfolds or develops through time."@en ;
+                                             rdfs:comment """
+An entity that has temporal parts and that happens, unfolds or develops through time.
+"""@en ;
                                              rdfs:label "occurrent"@en .
 
 
@@ -418,7 +418,9 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000017>
                                                              ] ;
-                                             rdfs:comment "An occurrent that has temporal proper parts and for some time t, p s-depends_on some material entity at t."@en ;
+                                             rdfs:comment """
+An occurrent that has temporal proper parts and for some time t, p s-depends_on some material entity at t.
+"""@en ;
                                              rdfs:label "process"@en .
 
 
@@ -430,7 +432,7 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000015>
                                                              ] ;
-                                             rdfs:comment "RealizableEntity"@en ;
+                                             rdfs:comment "A specifically dependent continuant that inheres in some independent continuant which is not a spatial region and is of a type instances of which are realized in processes of a correlated type."@en ;
                                              rdfs:label "realizable"@en .
 
 
@@ -442,7 +444,7 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000031>
                                                              ] ;
-                                             rdfs:comment "per discussion with Barry Smith"@en ;
+                                             rdfs:comment "SpecificallyDependentContinuant"@en ;
                                              rdfs:label "specifically dependent continuant"@en .
 
 
@@ -462,13 +464,13 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000020>
                                                              ] ;
                                              rdfs:comment "GenericallyDependentContinuant"@en ;
-                                             rdfs:label "gdc"@en .
+                                             rdfs:label "generically dependent continuant"@en .
 
 
 ###  http://purl.obolibrary.org/obo/BFO_0000040
 <http://purl.obolibrary.org/obo/BFO_0000040> rdf:type owl:Class ;
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000004> ;
-                                             rdfs:comment "An independent continuant that is spatially extended whose identity is independent of that of other entities and can be maintained through time."@en ;
+                                             rdfs:comment "MaterialEntity"@en ;
                                              rdfs:label "material"@en .
 
 
@@ -477,7 +479,12 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                               rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000577> ,
                                                               [ rdf:type owl:Restriction ;
                                                                 owl:onProperty <http://purl.obolibrary.org/obo/IAO_0000219> ;
-                                                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                owl:onClass <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C0025X>
+                                                              ] ,
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty <http://purl.obolibrary.org/obo/IAO_0000219> ;
+                                                                owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                 owl:onClass <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C0025X>
                                                               ] ;
                                               rdfs:comment "A CRID symbol that is sufficent to look up a patient file in a medical record registry."@en ;
@@ -501,7 +508,12 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000009> ,
                                                              [ rdf:type owl:Restriction ;
                                                                owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000100> ;
-                                                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:onDataRange xsd:string
+                                                             ] ,
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000100> ;
+                                                               owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onDataRange xsd:string
                                                              ] ;
                                              rdfs:comment "A measurement unit label is as a label that is part of a scalar measurement datum and denotes a unit of measure."@en ;
@@ -542,7 +554,7 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000001>
                                                              ] ;
-                                             rdfs:comment "An information content entity is an entity that is generically dependent on some artifact and stands in relation of aboutness to some entity"@en ;
+                                             rdfs:comment "A generically dependent continuant that is about some thing."@en ;
                                              rdfs:label "information content entity"@en .
 
 
@@ -564,7 +576,12 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                              ] ,
                                                              [ rdf:type owl:Restriction ;
                                                                owl:onProperty <http://purl.obolibrary.org/obo/IAO_0000004> ;
-                                                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:onDataRange xsd:double
+                                                             ] ,
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/IAO_0000004> ;
+                                                               owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onDataRange xsd:double
                                                              ] ;
                                              rdfs:comment "a scalar measurement datum is a measurement datum that is composed of two parts, numerals and a unit label."@en ;
@@ -575,13 +592,18 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
 <http://purl.obolibrary.org/obo/IAO_0000109> rdf:type owl:Class ;
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000027> ,
                                                              [ rdf:type owl:Restriction ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/IAO_0000039> ;
+                                                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:onClass <http://purl.obolibrary.org/obo/IAO_0000003>
+                                                             ] ,
+                                                             [ rdf:type owl:Restriction ;
                                                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0001938> ;
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/OBI_0001933>
                                                              ] ,
                                                              [ rdf:type owl:Restriction ;
                                                                owl:onProperty <http://purl.obolibrary.org/obo/IAO_0000039> ;
-                                                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/IAO_0000003>
                                                              ] ;
                                              rdfs:comment "A measurement datum is an information content entity that is a recording of the output of a measurement such as produced by a device."@en ;
@@ -600,7 +622,12 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000028> ,
                                                              [ rdf:type owl:Restriction ;
                                                                owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000100> ;
-                                                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                               owl:onDataRange xsd:string
+                                                             ] ,
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000100> ;
+                                                               owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onDataRange xsd:string
                                                              ] ;
                                              rdfs:comment "A symbol that is part of a CRID and that is sufficient to look up a record from the CRID's registry."@en ;
@@ -679,11 +706,16 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                 [ rdf:type owl:Restriction ;
                                                                   owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
                                                                   owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                  owl:onClass <http://purl.obolibrary.org/obo/HADO_0000006>
+                                                                ] ,
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                                                  owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                   owl:onClass <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000093>
                                                                 ] ,
                                                                 [ rdf:type owl:Restriction ;
                                                                   owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
-                                                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                  owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                   owl:onClass <http://purl.obolibrary.org/obo/HADO_0000006>
                                                                 ] ;
                                                 rdfs:comment "A document that contains information representing the health-relevant qualities of a patient's body, organ systems, individual organs, cells and biomolecules that perform chemical and physical functions."@en ;
@@ -714,7 +746,12 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                           rdfs:subClassOf <http://purl.obolibrary.org/obo/OBI_0000011> ,
                                                                                           [ rdf:type owl:Restriction ;
                                                                                             owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
-                                                                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                            owl:onClass <http://purl.obolibrary.org/obo/OBI_0100026>
+                                                                                          ] ,
+                                                                                          [ rdf:type owl:Restriction ;
+                                                                                            owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
+                                                                                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                                             owl:onClass <http://purl.obolibrary.org/obo/OBI_0100026>
                                                                                           ] ;
                                                                           rdfs:comment "A planned process that evaluates health-relevant qualities of an organism's body, organ systems, individual organs, cells and biomolecules that perform chemical and physical functions."@en ;
@@ -726,7 +763,12 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                           rdfs:subClassOf <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000085> ,
                                                                                           [ rdf:type owl:Restriction ;
                                                                                             owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
-                                                                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                            owl:onClass <http://purl.obolibrary.org/obo/NCBITaxon_9606>
+                                                                                          ] ,
+                                                                                          [ rdf:type owl:Restriction ;
+                                                                                            owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
+                                                                                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                                             owl:onClass <http://purl.obolibrary.org/obo/NCBITaxon_9606>
                                                                                           ] ;
                                                                           rdfs:comment "A physiological evaluation that evaluates a human's body weight."@en ;
@@ -738,7 +780,12 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                           rdfs:subClassOf <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000085> ,
                                                                                           [ rdf:type owl:Restriction ;
                                                                                             owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
-                                                                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                            owl:onClass <http://purl.obolibrary.org/obo/HADO_0000008>
+                                                                                          ] ,
+                                                                                          [ rdf:type owl:Restriction ;
+                                                                                            owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
+                                                                                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                                             owl:onClass <http://purl.obolibrary.org/obo/HADO_0000008>
                                                                                           ] ;
                                                                           rdfs:comment "A physiological evaluation that evaluates a patient's body weight."@en ;
