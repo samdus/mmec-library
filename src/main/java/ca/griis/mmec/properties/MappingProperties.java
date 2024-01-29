@@ -24,7 +24,7 @@ package ca.griis.mmec.properties;
  * @par Limits
  *      «Limits description (optional)»
  *
- * @brief @~french «Description courte du composant (classe, interface, ...)»
+ * @brief @~french Configurations de l'arrimage.
  * @par Détails
  *      S.O.
  * @par Modèle
@@ -43,4 +43,5 @@ package ca.griis.mmec.properties;
 public abstract class MappingProperties {
   // TODO: Add the properties for the configuration of the mapping. For exemple, the path of the
   // mapping file.
+  public abstract String getOntoRelId();
 }
