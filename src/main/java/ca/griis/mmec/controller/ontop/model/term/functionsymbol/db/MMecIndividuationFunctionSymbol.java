@@ -9,13 +9,18 @@
 
 package ca.griis.mmec.controller.ontop.model.term.functionsymbol.db;
 
+import ca.griis.mmec.controller.ontop.model.type.MMecIndividuationTermType;
 import com.google.common.collect.ImmutableList;
 import it.unibz.inf.ontop.model.term.ImmutableTerm;
 import it.unibz.inf.ontop.model.term.TermFactory;
 import it.unibz.inf.ontop.model.term.functionsymbol.RDFTermFunctionSymbol;
 import it.unibz.inf.ontop.model.term.functionsymbol.db.impl.AbstractTypedDBFunctionSymbol;
 import it.unibz.inf.ontop.model.type.DBTermType;
+import it.unibz.inf.ontop.model.type.ObjectRDFType;
 import it.unibz.inf.ontop.model.type.TermType;
+import it.unibz.inf.ontop.model.type.TermTypeInference;
+import it.unibz.inf.ontop.model.type.impl.IRITermType;
+import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -49,6 +54,7 @@ import java.util.stream.Collectors;
 public class MMecIndividuationFunctionSymbol extends AbstractTypedDBFunctionSymbol implements
     RDFTermFunctionSymbol {
   private final String functionCallTemplate;
+  private final MMecIndividuationTermType mMecIndividuationTermType;
 
   /***
    * @brief @~english «Description of the method»
@@ -60,10 +66,13 @@ public class MMecIndividuationFunctionSymbol extends AbstractTypedDBFunctionSymb
    * @par Tâches
    *      S.O.
    */
-  protected MMecIndividuationFunctionSymbol(ImmutableList<TermType> argTypes, DBTermType returnType,
+  protected MMecIndividuationFunctionSymbol(ImmutableList<TermType> argTypes,
+      ObjectRDFType iriTermType, DBTermType returnType,
       String functionCallTemplate) {
     super(String.format("Individuation_%s", argTypes.size()), argTypes, returnType);
     this.functionCallTemplate = functionCallTemplate;
+    mMecIndividuationTermType = new MMecIndividuationTermType(
+        iriTermType.getAncestry(), returnType);
   }
 
   @Override
@@ -73,7 +82,12 @@ public class MMecIndividuationFunctionSymbol extends AbstractTypedDBFunctionSymb
 
   @Override
   public boolean canBePostProcessed(ImmutableList<? extends ImmutableTerm> immutableList) {
-    return true;
+    return false;
+  }
+
+  @Override
+  public boolean tolerateNulls() {
+    return false;
   }
 
   @Override
@@ -81,5 +95,10 @@ public class MMecIndividuationFunctionSymbol extends AbstractTypedDBFunctionSymb
       Function<ImmutableTerm, String> termConverter, TermFactory termFactory) {
     return String.format(functionCallTemplate,
         terms.stream().map(termConverter).collect(Collectors.joining(", ")));
+  }
+
+  @Override
+  public Optional<TermTypeInference> inferType(ImmutableList<? extends ImmutableTerm> terms) {
+    return Optional.of(mMecIndividuationTermType).map(TermTypeInference::declareTermType);
   }
 }
