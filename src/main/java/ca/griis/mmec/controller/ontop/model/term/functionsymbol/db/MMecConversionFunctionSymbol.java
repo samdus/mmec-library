@@ -79,7 +79,7 @@ public class MMecConversionFunctionSymbol extends AbstractDBTypeConversionFuncti
 
   @Override
   public boolean canBePostProcessed(ImmutableList<? extends ImmutableTerm> immutableList) {
-    return getInputType().isPresent();
+    return false;
   }
 
   @Override
