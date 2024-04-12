@@ -13,9 +13,9 @@
 
 package ca.griis.mmec.view;
 
-import ca.griis.mmec.model.MappedClassTable;
-import ca.griis.mmec.model.MappedDpTable;
-import ca.griis.mmec.model.MappedOpTable;
+import ca.griis.mmec.model.mapped.MappedClassTableRecord;
+import ca.griis.mmec.model.mapped.MappedDataPropertyTableRecord;
+import ca.griis.mmec.model.mapped.MappedObjectPropertyTableRecord;
 
 /**
  * @brief @~english «Brief component description (class, interface, ...)»
@@ -45,9 +45,9 @@ import ca.griis.mmec.model.MappedOpTable;
  *      S.O.
  */
 public interface MappedOntoRelTableView {
-  String getExpression(MappedClassTable mappedClassTable);
+  String getExpression(MappedClassTableRecord mappedClassTable);
 
-  String getExpression(MappedOpTable mappedOpTable);
+  String getExpression(MappedObjectPropertyTableRecord mappedObjectPropertyTable);
 
-  String getExpression(MappedDpTable mappedDpTable);
+  String getExpression(MappedDataPropertyTableRecord mappedDataPropertyTable);
 }
