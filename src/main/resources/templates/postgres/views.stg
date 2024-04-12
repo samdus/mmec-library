@@ -1,14 +1,20 @@
 /**************************************************************
+Patrons de génération de vues pour un mapping mMec
+***************************************************************/
+
+/**************************************************************
 Templates utilitaires
 ***************************************************************/
-quoted(id) ::= <% "<id>"%>
-instruction_delimitor() ::= <% ";" %>
-tabulation() ::= <% "  " %>
+quoted(id) ::= <%"<id>"%>
+instruction_delimitor() ::= <%;%>
+tabulation() ::= <%  %>
 base_create_view(comment, schema, view_name, columns)::=
 <<
--- <comment>
+/*
+<comment>
+*/
 create view <schema:quoted()>.<view_name:quoted()>(
-<tabulation()><columns:first():quoted()><columns:rest():{col |<\n><tabulation()>, <col:quoted()>}>
+<tabulation()><first(columns):quoted()><rest(columns):{col |,<\n><tabulation()><col:quoted()>}>
 )
 <tabulation()>with (security_barrier=true, check_option=cascaded)
 as
@@ -65,15 +71,15 @@ Data Property:
     -- IRI de sujet, objet et propriété fournir à ontop pour générer l'expression
     -- Label pour le commentaire
 ***************************************************************/
-data_property(comment, schema_id, ontorel_table_id, mmec_query_column_id_subject, mmec_query_column_id_object,
-             ontorel_column_column_id_subject, ontorel_column_column_id_object, query)::=
+data_property(comment, schema_id, ontorel_table_id, mmec_query_column_id_subject, mmec_query_column_id_value,
+             ontorel_column_id_subject, ontorel_column_id_value, query)::=
 <<
-<base_create_view(comment, schema_id, ontorel_table_id, [ontorel_column_column_id_subject,
-    ontorel_column_column_id_object])>
+<base_create_view(comment, schema_id, ontorel_table_id, [ontorel_column_id_subject,
+    ontorel_column_id_value])>
 with mmec_query as (
 <tabulation()><query>
 )
-select <mmec_query_column_id_subject:quoted()>, <mmec_query_column_id_object:quoted()>
+select <mmec_query_column_id_subject:quoted()>, <mmec_query_column_id_value:quoted()>
 from mmec_query
 <instruction_delimitor()>
 >>
