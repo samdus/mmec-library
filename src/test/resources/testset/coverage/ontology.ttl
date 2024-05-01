@@ -50,16 +50,16 @@ xsd:string rdf:type rdfs:Datatype ;
 ###  http://purl.obolibrary.org/obo/BFO_0000050
 <http://purl.obolibrary.org/obo/BFO_0000050> rdf:type owl:ObjectProperty ;
                                              rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002131> ;
-                                             rdfs:comment """
-a core relation that holds between a part and its whole
-"""@en ;
+                                             rdfs:comment "a core relation that holds between a part and its whole"@en ;
                                              rdfs:label "part of"@en .
 
 
 ###  http://purl.obolibrary.org/obo/BFO_0000051
 <http://purl.obolibrary.org/obo/BFO_0000051> rdf:type owl:ObjectProperty ;
                                              rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002131> ;
-                                             rdfs:comment "a core relation that holds between a whole and its part"@en ;
+                                             rdfs:comment """
+a core relation that holds between a whole and its part
+"""@en ;
                                              rdfs:label "has part"@en .
 
 
@@ -89,7 +89,7 @@ a core relation that holds between a part and its whole
 
 ###  http://purl.obolibrary.org/obo/BFO_0000066
 <http://purl.obolibrary.org/obo/BFO_0000066> rdf:type owl:ObjectProperty ;
-                                             rdfs:comment "b occurs_in c =def b is a process and c is a material entity or immaterial entity& there exists a spatiotemporal region r and b occupies_spatiotemporal_region r.& forall(t) if b exists_at t then c exists_at t & there exist spatial regions s and s’ where & b spatially_projects_onto s at t& c is occupies_spatial_region s’ at t& s is a proper_continuant_part_of s’ at t"@en ;
+                                             rdfs:comment "Paraphrase of definition: a relation between a process and an independent continuant, in which the process takes place entirely within the independent continuant"@en ;
                                              rdfs:label "occurs in"@en .
 
 
@@ -178,6 +178,13 @@ there is a measurement process p that has specified output m, a measurement datu
 ###  http://purl.obolibrary.org/obo/OBI_0001938
 <http://purl.obolibrary.org/obo/OBI_0001938> rdf:type owl:ObjectProperty ;
                                              rdfs:label "has value specification"@en .
+
+
+###  http://purl.obolibrary.org/obo/PHYSIO_0000089
+<http://purl.obolibrary.org/obo/PHYSIO_0000089> rdf:type owl:ObjectProperty ;
+                                                rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0000057> ;
+                                                rdfs:comment "A has participant property in a evaluation process where the participant does evaluate"@en ;
+                                                rdfs:label "has evaluant"@en .
 
 
 ###  http://purl.obolibrary.org/obo/RO_0000052
@@ -286,7 +293,9 @@ there is a measurement process p that has specified output m, a measurement datu
 ###  http://purl.obolibrary.org/obo/RO_0002131
 <http://purl.obolibrary.org/obo/RO_0002131> rdf:type owl:ObjectProperty ;
                                             rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002323> ;
-                                            rdfs:comment "x overlaps y if and only if there exists some z such that x has part z and z part of y"@en ;
+                                            rdfs:comment """
+x overlaps y if and only if there exists some z such that x has part z and z part of y
+"""@en ;
                                             rdfs:label "overlaps"@en .
 
 
@@ -308,13 +317,6 @@ there is a measurement process p that has specified output m, a measurement datu
                                             rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000051> ;
                                             rdfs:comment "has member is a mereological relation between a collection and an item."@en ;
                                             rdfs:label "has member"@en .
-
-
-###  http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089
-<http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> rdf:type owl:ObjectProperty ;
-                                                                          rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0000057> ;
-                                                                          rdfs:comment "A has participant property in a evaluation process where the participant does evaluate"@en ;
-                                                                          rdfs:label "has evaluant"@en .
 
 
 ###  http://purl.org/obo/owl/OBO_REL#exists_during
@@ -361,7 +363,7 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000001>
                                                              ] ;
-                                             rdfs:comment "A thing that exists or has existed or will exist."@en ;
+                                             rdfs:comment "Entity"@en ;
                                              rdfs:label "entity"@en .
 
 
@@ -390,7 +392,7 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000002>
                                                              ] ;
-                                             rdfs:comment "Occurrent"@en ;
+                                             rdfs:comment "per discussion with Barry Smith"@en ;
                                              rdfs:label "occurrent"@en .
 
 
@@ -407,7 +409,7 @@ owl:topDataProperty rdf:type owl:DatatypeProperty .
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000004>
                                                              ] ;
-                                             rdfs:comment "b is an independent continuant = Def. b is a continuant which is such that there is no c and no t such that b s-depends_on c at t. (axiom label in BFO2 Reference: [017-002])"@en ;
+                                             rdfs:comment "A continuant that is a bearer of quality and realizable entity entities, in which other entities inhere and which itself cannot inhere in anything."@en ;
                                              rdfs:label "ic"@en .
 
 
@@ -428,8 +430,8 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
 ###  http://purl.obolibrary.org/obo/BFO_0000016
 <http://purl.obolibrary.org/obo/BFO_0000016> rdf:type owl:Class ;
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000017> ,
-                                                             <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108-el0> ;
-                                             rdfs:comment "Disposition"@en ;
+                                                             <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C1edc1ccd> ;
+                                             rdfs:comment "realizable entity that specifically depends of some material entity,  its bearer, for which is such that if it ceases to exist, then its bearer is physically changed"@en ;
                                              rdfs:label "disposition"@en .
 
 
@@ -441,15 +443,15 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000015>
                                                              ] ;
-                                             rdfs:comment "A specifically dependent continuant that inheres in some independent continuant which is not a spatial region and is of a type instances of which are realized in processes of a correlated type."@en ;
+                                             rdfs:comment "RealizableEntity"@en ;
                                              rdfs:label "realizable"@en .
 
 
 ###  http://purl.obolibrary.org/obo/BFO_0000019
 <http://purl.obolibrary.org/obo/BFO_0000019> rdf:type owl:Class ;
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000020> ,
-                                                             <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108-el0> ;
-                                             rdfs:comment "Quality"@en ;
+                                                             <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C1edc1ccd> ;
+                                             rdfs:comment "a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized"@en ;
                                              rdfs:label "quality"@en .
 
 
@@ -461,8 +463,8 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000031>
                                                              ] ;
-                                             rdfs:comment "SpecificallyDependentContinuant"@en ;
-                                             rdfs:label "sdc"@en .
+                                             rdfs:comment "per discussion with Barry Smith"@en ;
+                                             rdfs:label "specifically dependent continuant"@en .
 
 
 ###  http://purl.obolibrary.org/obo/BFO_0000023
@@ -480,15 +482,15 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/BFO_0000020>
                                                              ] ;
-                                             rdfs:comment "A continuant that is dependent on one or other independent continuant bearers. For every instance of A requires some instance of (an independent continuant type) B but which instance of B serves can change from time to time."@en ;
+                                             rdfs:comment "b is a generically dependent continuant = Def. b is a continuant that g-depends_on one or more other entities. (axiom label in BFO2 Reference: [074-001])"@en ;
                                              rdfs:label "gdc"@en .
 
 
 ###  http://purl.obolibrary.org/obo/BFO_0000040
 <http://purl.obolibrary.org/obo/BFO_0000040> rdf:type owl:Class ;
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000004> ;
-                                             rdfs:comment "An independent continuant that is spatially extended whose identity is independent of that of other entities and can be maintained through time."@en ;
-                                             rdfs:label "material entity"@en .
+                                             rdfs:comment "MaterialEntity"@en ;
+                                             rdfs:label "material"@en .
 
 
 ###  http://purl.obolibrary.org/obo/HBW_0000001
@@ -632,12 +634,12 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                                                owl:onClass <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C61c354fb>
                                                              ] ,
                                                              [ rdf:type owl:Restriction ;
-                                                               owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000089> ;
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/NCBITaxon_9606>
                                                              ] ,
                                                              [ rdf:type owl:Restriction ;
-                                                               owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000089> ;
                                                                owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/NCBITaxon_9606>
                                                              ] ;
@@ -649,12 +651,12 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
 <http://purl.obolibrary.org/obo/HBW_0000013> rdf:type owl:Class ;
                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/HBW_0000012> ,
                                                              [ rdf:type owl:Restriction ;
-                                                               owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000089> ;
                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/HBW_0000008>
                                                              ] ,
                                                              [ rdf:type owl:Restriction ;
-                                                               owl:onProperty <http://purl.obolibrary.org/obo/humanbodyweight-appli.owl/PHYSIO_0000089> ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/PHYSIO_0000089> ;
                                                                owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onClass <http://purl.obolibrary.org/obo/HBW_0000008>
                                                              ] ;
@@ -876,7 +878,7 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                                                owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                owl:onDataRange xsd:string
                                                              ] ;
-                                             rdfs:comment "Personal names \"today usually comprises a given name bestowed at birth or at a young age plus a surname. It is nearly universal for a human to have a name; except in rare cases, for example feral children growing up in isolation, or infants orphaned by natural disaster for whom no written record survives.[citation needed] The Convention on the Rights of the Child specifies that a child has the right from birth to a name. Certain isolated tribes, such as the Machiguenga of the Amazon, also lack personal names.\" (http://en.wikipedia.org/wiki/Personal_name)"@en ;
+                                             rdfs:comment "Sep 29, 2016: The comment that including the wikipedia definition of personal name is not to be interpreted in a way that restricts this class to only contain strings of letters. A numerical or alphanumerical identifier that denotes a human is being is a personal name, too. (MB)"@en ;
                                              rdfs:label "personal name"@en .
 
 
@@ -962,7 +964,7 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
 ###  http://purl.obolibrary.org/obo/OMRSE_00000204
 <http://purl.obolibrary.org/obo/OMRSE_00000204> rdf:type owl:Class ;
                                                 rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ;
-                                                rdfs:comment "We include (i)-(iii) to acknowledge that there are different senses of \"identify\" that are relevant here, and that we may not always be sure which sense the person concretizing the social identity information content entity intended. While (i) concerns how one thinks of oneself, (ii) and (iii) are more focused on one's interactions with others. Importantly, some choose not to share with others how they identify in the sense of (i). For example, one can consider oneself to be some certain gender without either wanting others to know or choosing to present oneself in a corresponding way. We distinguish (ii) and (iii) because one can prefer to be regarded some certain way without attempting to present oneself in any corresponding way."@en ;
+                                                rdfs:comment "An information content entity that is intended to be a truthful statement about some person and whether that person identifies as some particular aspect of social identity—such as a gender, an ethnicity, a race, or a sexual orientation—where the sense of identifying may correspond to either (i) an aspect of one’s cognitive representation of oneself, (ii) how one prefers to be regarded by others within some social context, or (iii) how one chooses to present oneself to others within some social context."@en ;
                                                 rdfs:label "social identity information content entity"@en .
 
 
@@ -1013,7 +1015,7 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
 ###  http://purl.obolibrary.org/obo/VO_0004895
 <http://purl.obolibrary.org/obo/VO_0004895> rdf:type owl:Class ;
                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/VO_0001194> ;
-                                            rdfs:comment "A biological sex measurement datum that is intended to denote a female biological sex."@en ;
+                                            rdfs:comment "A biological sex datum that represents the biological sex of an animal (including human) as being female."@en ;
                                             rdfs:label "female biological sex datum"@en .
 
 
@@ -1024,26 +1026,36 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                             rdfs:label "intersex biological sex datum"@en .
 
 
+###  http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C1edc1ccd
+<http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C1edc1ccd> rdf:type owl:Class ;
+                                                               rdfs:comment """(BFO_0000016 or BFO_0000019)
+ and (RO_0000052 some OBI_0100026)"""@fr ,
+                                                                            """(disposition or quality)
+ and (inheres in some organism)Disposition realizable entity that specifically depends of some material entity,  its bearer, for which is such that if it ceases to exist, then its bearer is physically changed Quality a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized"""@en ;
+                                                               rdfs:label "BFO_0000016 or BFO_0000019"@fr ,
+                                                                          "disposition or quality"@en .
+
+
 ###  http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108
 <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108> rdf:type owl:Class ;
-                                                               rdfs:subClassOf <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108-el0> ;
-                                                               rdfs:comment "HBW_0000012 intersectionOf  intersectionOf "@fr ,
-                                                                            "physiological evaluation intersectionOf data item | is about | inheres in | disposition | quality | organism intersectionOf realizable entity that specifically depends of some material entity,  its bearer, for which is such that if it ceases to exist, then its bearer is physically changed Disposition a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized Quality a relation between a specifically dependent continuant (the dependent) and an independent continuant (the bearer), in which the dependent specifically depends on the bearer for its existence A material entity that is an individual living system, such as animal, plant, bacteria or virus, that is capable of replicating or reproducing, growth and maintenance in the right environment. An organism may be unicellular or made up, like humans, of many billions of cells divided into specialized tissues and organs."@en ;
-                                                               rdfs:label "HBW_0000012 intersectionOf  intersectionOf "@fr ,
-                                                                          "physiological evaluation intersectionOf data item | is about | inheres in | disposition | quality | organism intersectionOf disposition | quality | inheres in | organism"@en .
-
-
-###  http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108-el0
-<http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108-el0> rdf:type owl:Class ;
-                                                                   rdfs:subClassOf [ rdf:type owl:Restriction ;
-                                                                                     owl:onProperty <http://purl.obolibrary.org/obo/RO_0000052> ;
-                                                                                     owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                                                                     owl:onClass <http://purl.obolibrary.org/obo/OBI_0100026>
-                                                                                   ] ;
-                                                                   rdfs:comment "HBW_0000012 intersectionOf  intersectionOf  el "@fr ,
-                                                                                "physiological evaluation intersectionOf data item | is about | inheres in | disposition | quality | organism intersectionOf disposition | quality | inheres in | organism el realizable entity that specifically depends of some material entity,  its bearer, for which is such that if it ceases to exist, then its bearer is physically changed Disposition a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized Quality"@en ;
-                                                                   rdfs:label "HBW_0000012 intersectionOf  intersectionOf  el "@fr ,
-                                                                              "physiological evaluation intersectionOf data item | is about | inheres in | disposition | quality | organism intersectionOf disposition | quality | inheres in | organism el disposition | quality"@en .
+                                                               rdfs:subClassOf <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C1edc1ccd> ,
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty <http://purl.obolibrary.org/obo/RO_0000052> ;
+                                                                                 owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                 owl:onClass <http://purl.obolibrary.org/obo/OBI_0100026>
+                                                                               ] ;
+                                                               rdfs:comment """IAO_0000027
+ and (IAO_0000136 some 
+    ((BFO_0000016 or BFO_0000019)
+     and (RO_0000052 some OBI_0100026)))"""@fr ,
+                                                                            """data item
+ and (is about some 
+    ((disposition or quality)
+     and (inheres in some organism)))Disposition realizable entity that specifically depends of some material entity,  its bearer, for which is such that if it ceases to exist, then its bearer is physically changed Quality a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized A material entity that is an individual living system, such as animal, plant, bacteria or virus, that is capable of replicating or reproducing, growth and maintenance in the right environment. An organism may be unicellular or made up, like humans, of many billions of cells divided into specialized tissues and organs."""@en ;
+                                                               rdfs:label """(BFO_0000016 or BFO_0000019)
+ and (RO_0000052 some OBI_0100026)"""@fr ,
+                                                                          """(disposition or quality)
+ and (inheres in some organism)"""@en .
 
 
 ###  http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C4d0c3f45
@@ -1054,10 +1066,12 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                                                                  owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                                  owl:onClass <http://purl.obolibrary.org/obo/HBW_0000007>
                                                                                ] ;
-                                                               rdfs:comment "HBW_0000006 intersectionOf "@fr ,
-                                                                            "medical record identifier intersectionOf A document that contains information representing health-relevant qualities of a patient written in a chronological manner and that is primarily used for patient care in a clinical setting. is_about is a (currently) primitive relation that relates an information artifact to an entity. An organism having the role of patient."@en ;
-                                                               rdfs:label "HBW_0000006 intersectionOf "@fr ,
-                                                                          "medical record identifier intersectionOf health care record | is about | patient"@en .
+                                                               rdfs:comment "HBW_0000006"@fr ,
+                                                                            "medical record identifierA document that contains information representing health-relevant qualities of a patient written in a chronological manner and that is primarily used for patient care in a clinical setting. An organism having the role of patient."@en ;
+                                                               rdfs:label """HBW_0000004
+ and (IAO_0000136 some HBW_0000007)"""@fr ,
+                                                                          """health care record
+ and (is about some patient)"""@en .
 
 
 ###  http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C61c354fb
@@ -1068,10 +1082,16 @@ An occurrent that has temporal proper parts and for some time t, p s-depends_on 
                                                                                  owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                                                                  owl:onClass <http://purl.obolibrary.org/obo/physio.owl#ONTORELA_C2986e108>
                                                                                ] ;
-                                                               rdfs:comment "HBW_0000012 intersectionOf "@fr ,
-                                                                            "physiological evaluation intersectionOf a data item is an information content entity that is intended to be a truthful statement about something (modulo, e.g., measurement precision or other systematic errors) and is constructed/acquired by a method which reliably tends to produce (approximately) truthful statements. is_about is a (currently) primitive relation that relates an information artifact to an entity. a relation between a specifically dependent continuant (the dependent) and an independent continuant (the bearer), in which the dependent specifically depends on the bearer for its existence realizable entity that specifically depends of some material entity,  its bearer, for which is such that if it ceases to exist, then its bearer is physically changed Disposition a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized Quality A material entity that is an individual living system, such as animal, plant, bacteria or virus, that is capable of replicating or reproducing, growth and maintenance in the right environment. An organism may be unicellular or made up, like humans, of many billions of cells divided into specialized tissues and organs."@en ;
-                                                               rdfs:label "HBW_0000012 intersectionOf "@fr ,
-                                                                          "physiological evaluation intersectionOf data item | is about | inheres in | disposition | quality | organism"@en .
+                                                               rdfs:comment "HBW_0000012"@fr ,
+                                                                            "physiological evaluationDisposition realizable entity that specifically depends of some material entity,  its bearer, for which is such that if it ceases to exist, then its bearer is physically changed Quality a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized a data item is an information content entity that is intended to be a truthful statement about something (modulo, e.g., measurement precision or other systematic errors) and is constructed/acquired by a method which reliably tends to produce (approximately) truthful statements. A material entity that is an individual living system, such as animal, plant, bacteria or virus, that is capable of replicating or reproducing, growth and maintenance in the right environment. An organism may be unicellular or made up, like humans, of many billions of cells divided into specialized tissues and organs."@en ;
+                                                               rdfs:label """IAO_0000027
+ and (IAO_0000136 some 
+    ((BFO_0000016 or BFO_0000019)
+     and (RO_0000052 some OBI_0100026)))"""@fr ,
+                                                                          """data item
+ and (is about some 
+    ((disposition or quality)
+     and (inheres in some organism)))"""@en .
 
 
 ###  http://www.w3.org/2002/07/owl#Thing
